@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEXFORGE — Cross-Jurisdictional Regulatory Conflict Resolver</title>
+  <meta name="description" content="One Global Product. Multiple Laws. Zero Blind Spots. Enterprise AI legal-tech platform for cross-jurisdictional regulatory conflict detection, evidence traceability, architecture design, and policy engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <!-- Distinctive LexForge SVG Logo: Legal Document + Interconnected AI Nodes -->
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="lexforge-logo">
+            <defs>
+              <linearGradient id="lfGrad1" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B82F6" />
+                <stop offset="55%" stop-color="#6366F1" />
+                <stop offset="100%" stop-color="#8B5CF6" />
+              </linearGradient>
+              <linearGradient id="lfDoc" x1="8" y1="6" x2="30" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="40" height="40" rx="11" fill="#0B1328" stroke="url(#lfGrad1)" stroke-width="1.5" />
+            <!-- Legal Document Layered Sheet -->
+            <path d="M12 10C12 8.89543 12.8954 8 14 8H24L30 14V32C30 33.1046 29.1046 34 28 34H14C12.8954 34 12 33.1046 12 32V10Z" fill="url(#lfDoc)" stroke="#60A5FA" stroke-width="1.4" />
+            <path d="M24 8V14H30" stroke="#60A5FA" stroke-width="1.4" stroke-linejoin="round" />
+            <!-- Statute Lines -->
+            <line x1="15.5" y1="18" x2="23.5" y2="18" stroke="#93C5FD" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="15.5" y1="22.5" x2="21.5" y2="22.5" stroke="#93C5FD" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="15.5" y1="27" x2="20" y2="27" stroke="#818CF8" stroke-width="1.4" stroke-linecap="round" />
+            <!-- Interconnected AI Neural Nodes Overlay -->
+            <path d="M23 23L31 18M23 23L33 26M23 23L27 31M31 18L33 26M33 26L27 31" stroke="url(#lfGrad1)" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="23" cy="23" r="2.6" fill="#38BDF8" stroke="#0B1328" stroke-width="1.2" />
+            <circle cx="31" cy="18" r="2.3" fill="#60A5FA" stroke="#0B1328" stroke-width="1.1" />
+            <circle cx="33" cy="26" r="2.4" fill="#A78BFA" stroke="#0B1328" stroke-width="1.1" />
+            <circle cx="27" cy="31" r="2.3" fill="#3B82F6" stroke="#0B1328" stroke-width="1.1" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">LEXFORGE</div>
+          <div class="brand-sub">Regulatory Conflict AI</div>
+        </div>
+      </div>
+
+      <div class="sidebar-tagline">
+        <span>One Global Product. Multiple Laws. Zero Blind Spots.</span>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="new-analysis">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          </span>
+          <span>New Compliance Analysis</span>
+        </button>
+
+        <button class="nav-item" data-view="library">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span>Regulatory Library</span>
+          <span class="nav-badge" id="navCorpusCount">0</span>
+        </button>
+
+        <button class="nav-item" data-view="conflicts">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <span>Conflict Matrix</span>
+          <span class="nav-badge badge-warn" id="navConflictCount">0</span>
+        </button>
+
+        <button class="nav-item" data-view="architecture">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M12 13v3"/></svg>
+          </span>
+          <span>Architecture Designer</span>
+        </button>
+
+        <button class="nav-item" data-view="policy">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span>Policy Generator</span>
+        </button>
+
+        <button class="nav-item" data-view="simulator">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </span>
+          <span>Amendment Simulator</span>
+        </button>
+
+        <button class="nav-item" data-view="history">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
+          </span>
+          <span>Analysis History</span>
+        </button>
+
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Legal Rights Guardian Status & Mode -->
+      <div class="sidebar-footer">
+        <div class="guardian-mini-card" id="sidebarGuardianCard">
+          <div class="guardian-mini-header">
+            <span class="pulse-dot green"></span>
+            <span>Legal Rights Guardian</span>
+          </div>
+          <p class="guardian-mini-desc">Mandatory statutory rights lock active. Erasure & breach SLAs enforced.</p>
+        </div>
+
+        <div class="mode-indicator-card" id="sidebarModeCard">
+          <div class="mode-badge demo" id="sidebarModeBadge">DEMO SIMULATION MODE</div>
+          <div class="mode-subtext" id="sidebarModeSubtext">Sample statutory corpus + deterministic RAG engine. Connect Supabase in Settings for live persistence.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="topbarTitle">Overview</h1>
+            <p class="page-subtitle" id="topbarSubtitle">Cross-jurisdictional regulatory intelligence & conflict resolution command center</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="active-analysis-pill" title="Currently Active Compliance Analysis">
+            <span class="pill-label">Active Spec:</span>
+            <select id="globalAnalysisSelector" class="pill-select" aria-label="Select Active Analysis"></select>
+          </div>
+
+          <div class="engine-status-pill" id="topbarEnginePill" title="Current AI & Backend Mode">
+            <span class="status-dot-amber" id="topbarStatusDot"></span>
+            <span id="topbarEngineLabel">Demo Mode (Local Corpus)</span>
+          </div>
+
+          <button class="btn btn-primary btn-sm" id="topbarNewAnalysisBtn">
+            + New Analysis
+          </button>
+
+          <button class="btn btn-outline btn-sm" id="topbarAuthBtn">
+            <span id="topbarAuthLabel">Sign In</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mandatory Legal Rights Guardian Global Alert Banner (shown when a violation is detected or simulated) -->
+      <div class="guardian-global-banner hidden" id="guardianGlobalBanner" role="alert">
+        <div class="guardian-banner-content">
+          <div class="guardian-banner-icon">🛡️</div>
+          <div>
+            <strong id="guardianBannerTitle">LEGAL RIGHTS GUARDIAN — RECOMMENDATION BLOCKED</strong>
+            <p id="guardianBannerBody"></p>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="dismissGuardianBannerBtn">Inspect Evidence</button>
+      </div>
+
+      <!-- Dynamic Main Content Container -->
+      <main class="main-content" id="mainContent">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+
+      <!-- Mandatory Legal Disclaimer Footer -->
+      <footer class="app-footer">
+        <div class="footer-disclaimer">
+          <span class="disclaimer-icon" aria-hidden="true">⚖️</span>
+          <span><strong>Legal Disclaimer:</strong> LexForge generates compliance-engineering drafts and technical recommendations, not formal legal counsel. It does not replace qualified legal professionals.</span>
+        </div>
+        <div class="footer-meta">
+          <span>Citation Integrity: Strict Corpus Traceability</span>
+          <span>•</span>
+          <span>Supported Jurisdictions: IN • EU • US • UK • SG</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Citation Verification & Evidence Inspector Drawer -->
+  <div class="drawer-backdrop hidden" id="citationDrawerBackdrop">
+    <aside class="citation-drawer" id="citationDrawer" aria-label="Citation Verification Inspector">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">LEGAL EVIDENCE ENGINE</span>
+          <h2 id="drawerTitle">Citation Verification</h2>
+        </div>
+        <button class="icon-btn" id="closeDrawerBtn" aria-label="Close Citation Drawer">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Side-by-Side Legal Clause Comparison Modal -->
+  <div class="modal-backdrop hidden" id="clauseModalBackdrop">
+    <div class="modal modal-lg" id="clauseModal" role="dialog" aria-modal="true" aria-labelledby="clauseModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">SIDE-BY-SIDE STATUTORY COMPARISON</span>
+          <h2 id="clauseModalTitle">Conflict Clause Inspector</h2>
+        </div>
+        <button class="icon-btn" id="closeClauseModalBtn" aria-label="Close Modal">✕</button>
+      </div>
+      <div class="modal-body" id="clauseModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Supabase Auth or Local Workspace Session) -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop">
+    <div class="modal modal-sm" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">WORKSPACE AUTHENTICATION</span>
+          <h2 id="authModalTitle">Sign In to LexForge</h2>
+        </div>
+        <button class="icon-btn" id="closeAuthModalBtn" aria-label="Close Modal">✕</button>
+      </div>
+      <div class="modal-body" id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Application Scripts (Classic order for zero-build file:// & http:// compatibility) -->
+  <script defer src="js/data/regulatoryCorpus.js"></script>
+  <script defer src="js/services/pdfParser.js"></script>
+  <script defer src="js/services/evidenceEngine.js"></script>
+  <script defer src="js/services/rightsGuardian.js"></script>
+  <script defer src="js/services/agentOrchestrator.js"></script>
+  <script defer src="js/services/pdfExporter.js"></script>
+  <script defer src="js/services/supabaseService.js"></script>
+  <script defer src="js/components/charts.js"></script>
+  <script defer src="js/components/diagrams.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
